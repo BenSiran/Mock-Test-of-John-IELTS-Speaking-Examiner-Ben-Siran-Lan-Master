@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IELTS Speaking Mock Test - Ben Siran Academy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2d5a5e;
+            --accent-color: #e84855;
+            --light-bg: #f8f9fa;
+            --dark-text: #212529;
+            --border-radius: 12px;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-text);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), #1a3a3d);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+        }
+
+        .logo img {
+            max-width: 100%;
+            max-height: 100%;
+            border-radius: 50%;
+        }
+
+        .header-title h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-info {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .info-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Navigation Tabs */
+        .tabs {
+            display: flex;
+            background: var(--light-bg);
+            border-bottom: 2px solid #dee2e6;
+            overflow-x: auto;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            background: transparent;
+            border: none;
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #6c757d;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            min-width: 150px;
+        }
+
+        .tab:hover {
+            background: rgba(45, 90, 94, 0.1);
+            color: var(--primary-color);
+        }
+
+        .tab.active {
+            color: var(--accent-color);
+            border-bottom-color: var(--accent-color);
+            background: white;
+        }
+
+        /* Content */
+        .content {
+            padding: 40px;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Section Styling */
+        .section {
+            margin-bottom: 40px;
+            padding: 30px;
+            background: var(--light-bg);
+            border-radius: var(--border-radius);
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .section-title {
+            color: var(--primary-color);
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--accent-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .question-card {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .question-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .question {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .answer {
+            background: #e8f4f5;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            border-left: 4px solid var(--accent-color);
+            font-style: italic;
+            line-height: 1.8;
+        }
+
+        /* Topic Card */
+        .topic-card {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            margin: 20px 0;
+            box-shadow: var(--shadow);
+        }
+
+        .topic-card h3 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+        }
+
+        .bullet-points {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .bullet-points li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .bullet-points li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        /* Exercise Cards */
+        .exercise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .exercise-card {
+            background: white;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--accent-color);
+        }
+
+        .exercise-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .exercise-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        /* Interactive Timer */
+        .timer-section {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .timer-display {
+            font-size: 3em;
+            font-weight: bold;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .timer-controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #c93745;
+            transform: scale(1.05);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background: #f1f3f5;
+            transform: scale(1.05);
+        }
+
+        /* Collapsible Sections */
+        .collapsible {
+            background: var(--primary-color);
+            color: white;
+            cursor: pointer;
+            padding: 18px;
+            width: 100%;
+            border: none;
+            text-align: left;
+            font-size: 1.2em;
+            font-weight: 600;
+            border-radius: 8px;
+            margin: 10px 0;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .collapsible:hover {
+            background: #1a3a3d;
+        }
+
+        .collapsible.active {
+            background: var(--accent-color);
+        }
+
+        .collapsible:after {
+            content: '▼';
+            font-size: 0.8em;
+            transition: transform 0.3s ease;
+        }
+
+        .collapsible.active:after {
+            transform: rotate(180deg);
+        }
+
+        .collapsible-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background: white;
+            border-radius: 0 0 8px 8px;
+        }
+
+        .collapsible-content.active {
+            max-height: 2000px;
+            padding: 20px;
+            border: 2px solid var(--light-bg);
+            border-top: none;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            background: #e9ecef;
+            border-radius: 10px;
+            height: 30px;
+            margin: 20px 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            width: 0%;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        /* Tips Box */
+        .tip-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .tip-box h4 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-title h1 {
+                font-size: 1.8em;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .section {
+                padding: 20px;
+            }
+
+            .exercise-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tabs {
+                flex-direction: column;
+            }
+
+            .tab {
+                border-bottom: 1px solid #dee2e6;
+                border-left: 3px solid transparent;
+            }
+
+            .tab.active {
+                border-left-color: var(--accent-color);
+                border-bottom-color: transparent;
+            }
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-text);
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Highlight */
+        .highlight {
+            background: linear-gradient(120deg, #ffeaa7 0%, #fdcb6e 100%);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo-container">
+                <div class="logo">
+                    <span style="font-size: 2em;">🐨</span>
+                </div>
+                <div class="logo">
+                    <span style="font-size: 1.5em; color: var(--accent-color);">BS</span>
+                </div>
+            </div>
+            <div class="header-title">
+                <h1>IELTS Speaking Mock Test</h1>
+                <p style="font-size: 1.2em; margin-top: 10px;">Complete Preparation Guide: 6.5 → 7.0</p>
+            </div>
+            <div class="header-info">
+                <div class="info-badge">
+                    <strong>👨‍🏫 Instructor:</strong> Ben Siran
+                </div>
+                <div class="info-badge">
+                    <strong>📚 Platform:</strong> Lan Master
+                </div>
+                <div class="info-badge">
+                    <strong>🎓 Student:</strong> John
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <div class="tabs">
+            <button class="tab active" onclick="openTab(event, 'part1')">Part 1: Introduction</button>
+            <button class="tab" onclick="openTab(event, 'part2')">Part 2: Long Turn</button>
+            <button class="tab" onclick="openTab(event, 'part3')">Part 3: Discussion</button>
+            <button class="tab" onclick="openTab(event, 'responses')">Band 7 Responses</button>
+            <button class="tab" onclick="openTab(event, 'exercises')">Improvement Exercises</button>
+            <button class="tab" onclick="openTab(event, 'tips')">Pro Tips</button>
+        </div>
+
+        <!-- Content Area -->
+        <div class="content">
+            <!-- Part 1 Tab -->
+            <div id="part1" class="tab-content active">
+                <div class="section">
+                    <h2 class="section-title">
+                        <span class="section-icon">1</span>
+                        Part 1: Introduction & Familiar Topics (4-5 minutes)
+                    </h2>
+                    
+                    <div class="timer-section">
+                        <h3>⏱️ Practice Timer</h3>
+                        <div class="timer-display" id="timer">00:00</div>
+                        <div class="timer-controls">
+                            <button class="btn btn-primary" onclick="startTimer(300)">Start 5 min</button>
+                            <button class="btn btn-secondary" onclick="pauseTimer()">Pause</button>
+                            <button class="btn btn-secondary" onclick="resetTimer()">Reset</button>
+                        </div>
+                    </div>
+
+                    <button class="collapsible">Introduction Questions</button>
+                    <div class="collapsible-content">
+                        <div class="question-card">
+                            <div class="question">• Good morning/afternoon. My name is Ben Siran. Can you tell me your full name, please?</div>
+                            <div class="question">• What shall I call you?</div>
+                            <div class="question">• Can I see your identification, please?</div>
+                            <div class="question">• Where are you from?</div>
+                        </div>
+                    </div>
+
+                    <button class="collapsible">Topic 1: Work or Studies</button>
+                    <div class="collapsible-content">
+                        <div class="question-card">
+                            <div class="question">Q: Are you currently working or studying?</div>
+                            <div class="question">Q: What subject are you studying? / What kind of work do you do?</div>
+                            <div class="question">Q: Why did you choose this field?</div>
+                            <div class="question">Q: What do you find most interesting about your studies/work?</div>
+                        </div>
+                    </div>
+
+                    <button class="collapsible">Topic 2: Home/Accommodation</button>
+                    <div class="collapsible-content">
+                        <div class="question-card">
+                            <div class="question">Q: Do you live in a house or an apartment?</div>
+                            <div class="question">Q: Can you describe your home?</div>
+                            <div class="question">Q: What's your favorite room and why?</div>
+                            <div class="question">Q: Would you like to change anything about your home?</div>
+                        </div>
+                    </div>
+
+                    <button class="collapsible">Topic 3: Technology</button>
+                    <div class="collapsible-content">
+                        <div class="question-card">
+                            <div class="question">Q: How often do you use your phone each day?</div>
+                            <div class="question">Q: What do you mainly use your phone for?</div>
+                            <div class="question">Q: Do you prefer to text or call people? Why?</div>
+                            <div class="question">Q: Has technology changed the way you communicate with friends?</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Part 2 Tab -->
+            <div id="part2" class="tab-content">
+                <div class="section">
+                    <h2 class="section-title">
+                        <span class="section-icon">2</span>
+                        Part 2: Individual Long Turn (3-4 minutes)
+                    </h2>
+
+                    <div class="topic-card">
+                        <h3>📋 Describe a skill you would like to learn in the future</h3>
+                        <ul class="bullet-points">
+                            <li>What the skill is</li>
+                            <li>How you plan to learn it</li>
+                            <li>Why you want to learn this skill</li>
+                            <li>And explain how you think this skill would benefit you</li>
+                        </ul>
+                        <div style="margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.2); border-radius: 8px;">
+                            <strong>⏰ Preparation time:</strong> 1 minute<br>
+                            <strong>🎤 Speaking time:</strong> 1-2 minutes
+                        </div>
+                    </div>
+
+                    <div class="tip-box">
+                        <h4>💡 Preparation Strategy</h4>
+                        <p><strong>Use your 1 minute wisely:</strong></p>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>Write 3-5 keywords only (not full sentences)</li>
+                            <li>Note one specific example for each bullet point</li>
+                            <li>Think of opening and closing sentences</li>
+                        </ul>
+                    </div>
+
+                    <button class="collapsible">Follow-up Questions</button>
+                    <div class="collapsible-content">
+                        <div class="question-card">
+                            <div class="question">• Is this a popular skill in your country?</div>
+                            <div class="question">• Do you think you'll definitely learn this skill?</div>
+                        </div>
+                    </div>
+
+                    <button class="collapsible">Band 7 Structure Template</button>
+                    <div class="collapsible-content">
+                        <div class="question-card">
+                            <div class="question">Opening (10 seconds):</div>
+                            <p style="margin: 10px 0; padding-left: 20px;">Directly answer what the skill is</p>
+                            
+                            <div class="question">Development (60 seconds):</div>
+                            <p style="margin: 10px 0; padding-left: 20px;">Elaborate with examples, reasons, and specific details</p>
+                            
+                            <div class="question">Personal Connection (20 seconds):</div>
+                            <p style="margin: 10px 0; padding-left: 20px;">Relate to your personal experience or feelings</p>
+                            
+                            <div class="question">Conclusion (10 seconds):</div>
+                            <p style="margin: 10px 0; padding-left: 20px;">Future impact or final thought</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Part 3 Tab -->
+            <div id="part3" class="tab-content">
+                <div class="section">
+                    <h2 class="section-title">
+                        <span class="section-icon">3</span>
+                        Part 3: Two-way Discussion (4-5 minutes)
+                    </h2>
+
+                    <p style="font-size: 1.1em; margin-bottom: 30px; color: var(--primary-color); font-weight: 600;">
+                        Theme: Learning and Skills Development
+                    </p>
+
+                    <button class="collapsible">General Questions</button>
+                    <div class="collapsible-content">
+                        <div class="question-card">
+                            <div class="question">Q: What skills do you think are most important for young people to learn nowadays?</div>
+                            <div class="question">Q: How has technology changed the way people learn new skills?</div>
+                        </div>
+                    </div>
+
+                    <button class="collapsible">Analytical Questions</button>
+                    <div class="collapsible-content">
+                        <div class="question-card">
+                            <div class="question">Q: Some people say formal education is less important than practical skills. What's your opinion?</div>
+                            <div class="question">Q: Do you think people learn better alone or in groups? Why?</div>
+                        </div>
+                    </div>
+
+                    <button class="collapsible">Future-focused Questions</button>
+                    <div class="collapsible-content">
+                        <div class="question-card">
+                            <div class="question">Q: How do you think education systems might change in the next 20 years?</div>
+                            <div class="question">Q: What role should governments play in helping people develop new skills?</div>
+                        </div>
+                    </div>
+
+                    <div class="tip-box">
+                        <h4>🎯 PEEL Method for Band 7 Answers</h4>
+                        <div style="margin-top: 15px;">
+                            <p><strong>P</strong>oint: Direct answer to the question</p>
+                            <p><strong>E</strong>xplanation: Why/How - elaborate your point</p>
+                            <p><strong>E</strong>xample: Specific instance or evidence</p>
+                            <p><strong>L</strong>ink: Broader implication or return to main point</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Band 7 Responses Tab -->
+            <div id="responses" class="tab-content">
+                <div class="section">
+                    <h2 class="section-title">
+                        <span class="section-icon">7</span>
+                        Band 7 Sample Responses - John
+                    </h2>
+
+                    <button class="collapsible">Part 1: Sample Answer - Studies</button>
+                    <div class="collapsible-content">
+                        <div class="question-card">
+                            <div class="question">Q: What do you find most interesting about your studies?</div>
+                            <div class="answer">
+                                "Well, I'm currently studying computer science, and what really fascinates me is artificial intelligence. I find it incredibly interesting how machines can actually learn from data and make decisions, almost like humans do. Just last semester, we worked on a project involving machine learning algorithms, and seeing how the program improved its accuracy over time was genuinely exciting. It's this combination of theory and practical application that keeps me motivated, you know, and I can see how relevant it is to real-world problems."
+                            </div>
+                            <div style="margin-top: 15px; padding: 10px; background: #d4edda; border-radius: 5px;">
+                                <strong>✅ Why this is Band 7:</strong>
+                                <ul style="margin-left: 20px; margin-top: 10px;">
+                                    <li>Extended answer (3-4 sentences)</li>
+                                    <li>Specific example from personal experience</li>
+                                    <li>Natural discourse markers ("Well," "you know")</li>
+                                    <li>Range of vocabulary (fascinates, genuinely, motivated)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="collapsible">Part 1: Sample Answer - Technology</button>
+                    <div class="collapsible-content">
+                        <div class="question-card">
+                            <div class="question">Q: Has technology changed the way you communicate with friends?</div>
+                            <div class="answer">
+                                "Absolutely, it has. I'd say the biggest change is that we're now connected 24/7 through WeChat and other apps. Back when I was younger, we'd mainly meet face-to-face or make phone calls, but now it's all about messaging and video calls. On one hand, it's convenient because I can stay in touch with friends who've moved to different cities, but honestly, I sometimes miss the quality of in-person conversations. We tend to have quick exchanges now rather than deep discussions, if that makes sense."
+                            </div>
+                            <div style="margin-top: 15px; padding: 10px; background: #d4edda; border-radius: 5px;">
+                                <strong>✅ Why this is Band 7:</strong>
+                                <ul style="margin-left: 20px; margin-top: 10px;">
+                                    <li>Balanced perspective (advantages and disadvantages)</li>
+                                    <li>Time comparison (past vs present)</li>
+                                    <li>Personal reflection and honesty</li>
+                                    <li>Natural checking phrase ("if that makes sense")</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="collapsible">Part 2: Full Response - Video Editing Skill</button>
+                    <div class="collapsible-content">
+                        <div class="question-card">
+                            <div class="answer">
+                                "I'd really like to learn video editing in the future, specifically using professional software like Adobe Premiere Pro or Final Cut Pro.<br><br>
+
+                                As for how I plan to learn it, I'm thinking of taking an online course, probably on platforms like Udemy or Coursera, since they offer structured programs with hands-on projects. I'd also watch YouTube tutorials to pick up specific techniques, and most importantly, I'd practice regularly by creating my own content, maybe documenting my travels or making short films about daily life.<br><br>
+
+                                The main reason I want to learn this skill is that I'm passionate about storytelling, and I believe video is one of the most powerful mediums for that. In today's digital age, video content is everywhere – on social media, in marketing, in education – so being able to edit videos would open up many opportunities for me. Plus, I've always admired how professional filmmakers can evoke emotions through clever editing, transitions, and sound design.<br><br>
+
+                                In terms of benefits, I think this skill would be valuable both personally and professionally. On a personal level, it would allow me to preserve memories in a creative way and share my experiences with others more effectively. Professionally, it could be a significant asset because many companies now need people who can create engaging video content. Whether I end up working in marketing, education, or even start my own channel, video editing would definitely give me a competitive edge. It's also a skill that requires both technical knowledge and creativity, which I find really appealing."
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="collapsible">Part 3: Sample Answer - Important Skills</button>
+                    <div class="collapsible-content">
+                        <div class="question-card">
+                            <div class="question">Q: What skills do you think are most important for young people to learn nowadays?</div>
+                            <div class="answer">
+                                "That's an interesting question. I think digital literacy is absolutely essential in today's world. Young people need to understand not just how to use technology, but how to use it responsibly and effectively. This includes things like critical thinking when evaluating online information, basic coding knowledge, and understanding data privacy.<br><br>
+
+                                Beyond that, I'd say soft skills are equally crucial. Communication skills, for instance, are vital because the workplace is becoming more collaborative and often international. Adaptability is another key one – the job market is changing so rapidly that people need to be comfortable with uncertainty and willing to keep learning throughout their lives.<br><br>
+
+                                Finally, I think financial literacy is often overlooked but really important. Understanding how to manage money, invest wisely, and plan for the future can make a huge difference in someone's quality of life."
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exercises Tab -->
+            <div id="exercises" class="tab-content">
+                <div class="section">
+                    <h2 class="section-title">
+                        <span class="section-icon">📚</span>
+                        Comprehensive Improvement Exercises
+                    </h2>
+
+                    <div class="progress-container">
+                        <div class="progress-bar" style="width: 0%;" id="progressBar">Start Your Journey!</div>
+                    </div>
+
+                    <div class="exercise-grid">
+                        <div class="exercise-card">
+                            <h4>🎯 Exercise 1: Vocabulary Enhancement</h4>
+                            <p><strong>Task:</strong> Learn 5 collocations daily</p>
+                            <ul style="margin-left: 20px; margin-top: 10px;">
+                                <li>Absolutely essential</li>
+                                <li>Genuinely fascinating</li>
+                                <li>Considerably different</li>
+                                <li>Vitally important</li>
+                                <li>Particularly captivating</li>
+                            </ul>
+                            <p style="margin-top: 15px;"><strong>Practice:</strong> Use each in 3 spoken sentences today</p>
+                        </div>
+
+                        <div class="exercise-card">
+                            <h4>🗣️ Exercise 2: Fluency Building</h4>
+                            <p><strong>Discourse Markers:</strong></p>
+                            <ul style="margin-left: 20px; margin-top: 10px;">
+                                <li>Well... (buying time)</li>
+                                <li>To be honest...</li>
+                                <li>If that makes sense...</li>
+                                <li>On one hand... on the other hand...</li>
+                                <li>I'd say that...</li>
+                            </ul>
+                            <p style="margin-top: 15px;"><strong>Goal:</strong> Record 2-min speech using 5+ markers</p>
+                        </div>
+
+                        <div class="exercise-card">
+                            <h4>📝 Exercise 3: Complex Sentences</h4>
+                            <p><strong>Practice combining:</strong></p>
+                            <p style="margin: 10px 0;">Simple: "Technology is useful. It can distract."</p>
+                            <p style="margin: 10px 0;">Complex: "While technology is useful, it can also distract, which is why we should use it carefully."</p>
+                            <p style="margin-top: 15px;"><strong>Daily:</strong> Combine 3 simple sentences</p>
+                        </div>
+
+                        <div class="exercise-card">
+                            <h4>⏱️ Exercise 4: Part 2 Practice</h4>
+                            <p><strong>Structure Template:</strong></p>
+                            <ul style="margin-left: 20px; margin-top: 10px;">
+                                <li>Opening: 10 seconds</li>
+                                <li>Development: 60 seconds</li>
+                                <li>Personal: 20 seconds</li>
+                                <li>Conclusion: 10 seconds</li>
+                            </ul>
+                            <p style="margin-top: 15px;"><strong>Practice:</strong> 1 topic daily, record & review</p>
+                        </div>
+
+                        <div class="exercise-card">
+                            <h4>🎓 Exercise 5: PEEL Method</h4>
+                            <p><strong>For Part 3 answers:</strong></p>
+                            <ul style="margin-left: 20px; margin-top: 10px;">
+                                <li><strong>P</strong>oint: Direct answer</li>
+                                <li><strong>E</strong>xplanation: Why/How</li>
+                                <li><strong>E</strong>xample: Specific case</li>
+                                <li><strong>L</strong>ink: Broader meaning</li>
+                            </ul>
+                            <p style="margin-top: 15px;"><strong>Target:</strong> 4-5 sentences minimum</p>
+                        </div>
+
+                        <div class="exercise-card">
+                            <h4>🔊 Exercise 6: Pronunciation</h4>
+                            <p><strong>Word Stress Practice:</strong></p>
+                            <ul style="margin-left: 20px; margin-top: 10px;">
+                                <li>pho-TO-gra-phy</li>
+                                <li>e-co-NO-mic</li>
+                                <li>COM-for-ta-ble</li>
+                                <li>de-CI-sion</li>
+                            </ul>
+                            <p style="margin-top: 15px;"><strong>Method:</strong> Shadow native speakers daily</p>
+                        </div>
+                    </div>
+
+                    <button class="collapsible" style="margin-top: 30px;">📅 4-Week Study Plan</button>
+                    <div class="collapsible-content">
+                        <div class="question-card">
+                            <h4>Week 1-2: Foundation Building</h4>
+                            <ul style="margin-left: 20px;">
+                                <li><strong>Mon-Wed:</strong> 10 collocations/day + usage</li>
+                                <li><strong>Thu-Fri:</strong> Complex sentence practice</li>
+                                <li><strong>Saturday:</strong> 3 Part 2 topics with recording</li>
+                                <li><strong>Sunday:</strong> Review all recordings</li>
+                            </ul>
+                            
+                            <h4 style="margin-top: 20px;">Week 3-4: Integration & Fluency</h4>
+                            <ul style="margin-left: 20px;">
+                                <li><strong>Mon-Wed:</strong> Part 3 PEEL method practice</li>
+                                <li><strong>Thu-Fri:</strong> Full mock tests with recording</li>
+                                <li><strong>Saturday:</strong> Pronunciation focus (1 hour)</li>
+                                <li><strong>Sunday:</strong> Pattern analysis from recordings</li>
+                            </ul>
+
+                            <h4 style="margin-top: 20px;">Daily Mini-Practice (15 minutes):</h4>
+                            <ol style="margin-left: 20px;">
+                                <li>Random Part 1 question → 1-min answer</li>
+                                <li>Shadow native speaker → 5 minutes</li>
+                                <li>Learn 1 idiom → use in 3 sentences</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <button class="collapsible">⚠️ Common Mistakes to Avoid</button>
+                    <div class="collapsible-content">
+                        <div class="question-card">
+                            <div style="background: #f8d7da; padding: 15px; border-radius: 5px; margin: 10px 0;">
+                                <strong>❌ Mistake 1:</strong> Memorized answers that sound robotic<br>
+                                <strong>✅ Solution:</strong> Learn flexible phrases, not full scripts
+                            </div>
+                            
+                            <div style="background: #f8d7da; padding: 15px; border-radius: 5px; margin: 10px 0;">
+                                <strong>❌ Mistake 2:</strong> Short Part 3 answers (1-2 sentences)<br>
+                                <strong>✅ Solution:</strong> Aim for 4-5 sentences using PEEL
+                            </div>
+                            
+                            <div style="background: #f8d7da; padding: 15px; border-radius: 5px; margin: 10px 0;">
+                                <strong>❌ Mistake 3:</strong> Lack of specific examples<br>
+                                <strong>✅ Solution:</strong> Every opinion needs "For instance..." or "Such as..."
+                            </div>
+                            
+                            <div style="background: #f8d7da; padding: 15px; border-radius: 5px; margin: 10px 0;">
+                                <strong>❌ Mistake 4:</strong> Repetitive vocabulary<br>
+                                <strong>✅ Solution:</strong> Use synonyms (important/essential/crucial/vital)
+                            </div>
+                            
+                            <div style="background: #f8d7da; padding: 15px; border-radius: 5px; margin: 10px 0;">
+                                <strong>❌ Mistake 5:</strong> Over-thinking causing long pauses<br>
+                                <strong>✅ Solution:</strong> Say "That's a tough question, but I think..."
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tips Tab -->
+            <div id="tips" class="tab-content">
+                <div class="section">
+                    <h2 class="section-title">
+                        <span class="section-icon">💡</span>
+                        Professional Tips for Band 7
+                    </h2>
+
+                    <div class="tip-box">
+                        <h4>🎯 The Golden Rules</h4>
+                        <ol style="margin-left: 20px; margin-top: 10px; line-height: 2;">
+                            <li><strong>Speak naturally</strong> - Sound conversational, not like reading an essay</li>
+                            <li><strong>Extend answers</strong> - Part 1: 3-4 sentences, Part 3: 4-5 sentences minimum</li>
+                            <li><strong>Show personality</strong> - Use "I think," "In my experience," "Honestly"</li>
+                            <li><strong>Don't panic with mistakes</strong> - Self-correct naturally and continue</li>
+                            <li><strong>Practice with timer</strong> - Build stamina for 11-14 minute test</li>
+                            <li><strong>Record everything</strong> - You can't improve what you don't review</li>
+                        </ol>
+                    </div>
+
+                    <div class="exercise-grid" style="margin-top: 30px;">
+                        <div class="exercise-card" style="border-top-color: #28a745;">
+                            <h4>✅ Do This</h4>
+                            <ul style="margin-left: 20px; line-height: 1.8;">
+                                <li>Use varied vocabulary</li>
+                                <li>Give specific examples</li>
+                                <li>Show different perspectives</li>
+                                <li>Maintain eye contact</li>
+                                <li>Speak at natural pace</li>
+                                <li>Use discourse markers</li>
+                            </ul>
+                        </div>
+
+                        <div class="exercise-card" style="border-top-color: #dc3545;">
+                            <h4>❌ Avoid This</h4>
+                            <ul style="margin-left: 20px; line-height: 1.8;">
+                                <li>One-word answers</li>
+                                <li>Memorized speeches</li>
+                                <li>Long silent pauses</li>
+                                <li>Speaking too fast</li>
+                                <li>Overusing fillers (um, uh)</li>
+                                <li>Going off-topic</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <button class="collapsible" style="margin-top: 30px;">🎤 On Test Day</button>
+                    <div class="collapsible-content">
+                        <div class="question-card">
+                            <h4>Before the Test:</h4>
+                            <ul style="margin-left: 20px; line-height: 1.8;">
+                                <li>✓ Get good sleep (7-8 hours)</li>
+                                <li>✓ Eat a light meal</li>
+                                <li>✓ Arrive 15 minutes early</li>
+                                <li>✓ Bring ID and test confirmation</li>
+                                <li>✓ Warm up your voice</li>
+                            </ul>
+
+                            <h4 style="margin-top: 20px;">During the Test:</h4>
+                            <ul style="margin-left: 20px; line-height: 1.8;">
+                                <li>✓ Greet the examiner confidently</li>
+                                <li>✓ Listen carefully to questions</li>
+                                <li>✓ Take your time with Part 2 notes</li>
+                                <li>✓ Don't worry about small mistakes</li>
+                                <li>✓ Keep speaking even if nervous</li>
+                                <li>✓ Ask for clarification if needed</li>
+                            </ul>
+
+                            <h4 style="margin-top: 20px;">Mindset Tips:</h4>
+                            <ul style="margin-left: 20px; line-height: 1.8;">
+                                <li>🧘‍♂️ Stay calm and confident</li>
+                                <li>💭 Think of it as a friendly conversation</li>
+                                <li>🎯 Focus on communication, not perfection</li>
+                                <li>😊 Smile and maintain positive body language</li>
+                                <li>🌟 Trust your preparation</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <button class="collapsible">📊 Band Score Breakdown</button>
+                    <div class="collapsible-content">
+                        <div class="question-card">
+                            <h4>Fluency & Coherence (25%)</h4>
+                            <p style="margin: 10px 0;">Speaks at length without noticeable effort. Uses range of connectives and discourse markers with flexibility.</p>
+                            
+                            <h4 style="margin-top: 20px;">Lexical Resource (25%)</h4>
+                            <p style="margin: 10px 0;">Uses vocabulary resource flexibly. Uses less common and idiomatic items with awareness of style and collocation.</p>
+                            
+                            <h4 style="margin-top: 20px;">Grammatical Range & Accuracy (25%)</h4>
+                            <p style="margin: 10px 0;">Uses a range of complex structures with flexibility. Produces frequent error-free sentences.</p>
+                            
+                            <h4 style="margin-top: 20px;">Pronunciation (25%)</h4>
+                            <p style="margin: 10px 0;">Shows all positive features of Band 6. Easy to understand throughout. L1 accent has minimal effect.</p>
+                        </div>
+                    </div>
+
+                    <div class="topic-card" style="margin-top: 30px;">
+                        <h3>🌟 Final Motivation</h3>
+                        <p style="font-size: 1.1em; line-height: 1.8;">
+                            Remember: Moving from 6.5 to 7.0 is absolutely achievable with consistent practice. Focus on extending your answers, using varied vocabulary naturally, and showing your personality. The examiner wants to see your English in action - so relax, be yourself, and communicate confidently!
+                        </p>
+                        <p style="margin-top: 15px; font-size: 1.2em; text-align: center;">
+                            <strong>You've got this! 💪</strong>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-content">
+                <h3>📚 Ben Siran Academy</h3>
+                <p style="margin: 15px 0;">Platform: Lan Master | IELTS Excellence Program</p>
+                <p style="font-size: 0.9em; opacity: 0.8; margin-top: 20px;">
+                    © 2024 Ben Siran Academy. All rights reserved.<br>
+                    Empowering students to achieve their IELTS goals.
+                </p>
+                <div style="margin-top: 20px;">
+                    <button class="btn btn-primary" onclick="updateProgress(100)" style="margin: 5px;">Complete Course</button>
+                    <button class="btn btn-secondary" onclick="window.print()" style="margin: 5px;">Print Guide</button>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Tab Navigation
+        function openTab(evt, tabName) {
+            var i, tabContent, tabButtons;
+            
+            tabContent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabContent.length; i++) {
+                tabContent[i].classList.remove("active");
+            }
+            
+            tabButtons = document.getElementsByClassName("tab");
+            for (i = 0; i < tabButtons.length; i++) {
+                tabButtons[i].classList.remove("active");
+            }
+            
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+            
+            // Update progress when switching tabs
+            updateProgress(Math.min(progressValue + 15, 100));
+        }
+
+        // Collapsible Sections
+        var coll = document.getElementsByClassName("collapsible");
+        for (var i = 0; i < coll.length; i++) {
+            coll[i].addEventListener("click", function() {
+                this.classList.toggle("active");
+                var content = this.nextElementSibling;
+                content.classList.toggle("active");
+            });
+        }
+
+        // Timer Functionality
+        let timerInterval;
+        let seconds = 0;
+        let isRunning = false;
+
+        function startTimer(duration) {
+            if (!isRunning) {
+                seconds = duration || 0;
+                isRunning = true;
+                timerInterval = setInterval(updateTimerDisplay, 1000);
+            }
+        }
+
+        function pauseTimer() {
+            isRunning = false;
+            clearInterval(timerInterval);
+        }
+
+        function resetTimer() {
+            isRunning = false;
+            clearInterval(timerInterval);
+            seconds = 0;
+            document.getElementById('timer').textContent = '00:00';
+        }
+
+        function updateTimerDisplay() {
+            if (seconds > 0) {
+                seconds--;
+                let mins = Math.floor(seconds / 60);
+                let secs = seconds % 60;
+                document.getElementById('timer').textContent = 
+                    String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
+            } else {
+                pauseTimer();
+                alert('⏰ Time is up! Great practice session!');
+            }
+        }
+
+        // Progress Bar
+        let progressValue = 0;
+        function updateProgress(value) {
+            progressValue = value;
+            const progressBar = document.getElementById('progressBar');
+            progressBar.style.width = value + '%';
+            progressBar.textContent = value + '% Complete';
+        }
+
+        // Initialize
+        window.onload = function() {
+            updateProgress(0);
+            
+            // Add smooth scroll
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+        };
+    </script>
+</body>
+          </html>
